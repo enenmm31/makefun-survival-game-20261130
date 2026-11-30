@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Isle — a survival game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" aria-label="Emberfall Isle: a survival game. Move with WASD, click to chop, mine and fight, gather food, build a campfire before night falls."></canvas>
+
+  <div id="hud">
+    <div id="bars">
+      <div class="bar" id="healthBar" title="Health"><span class="ico">❤</span><div class="track"><div class="fill" id="healthFill"></div></div><b id="healthNum">100</b></div>
+      <div class="bar" id="hungerBar" title="Hunger"><span class="ico">🍖</span><div class="track"><div class="fill" id="hungerFill"></div></div><b id="hungerNum">100</b></div>
+    </div>
+    <div id="clock"><span id="dayLabel">Day 1</span><span id="timeIcon">☀️</span><span id="timeLabel">Morning</span></div>
+    <div id="score">Score <b id="scoreNum">0</b></div>
+  </div>
+
+  <div id="banner" class="hidden">🐺 Wolves approach — stay by the fire!</div>
+
+  <div id="craft">
+    <div class="craftTitle">Craft &amp; Build</div>
+    <button id="btnFire" title="Build a campfire">🔥 Campfire <small>5🪵 3🪨</small></button>
+    <button id="btnWall" title="Build a wooden wall">🪵 Wall <small>4🪵</small></button>
+    <button id="btnEat" title="Eat a berry">🫐 Eat berry <small>+25 hunger</small></button>
+    <button id="btnMeat" title="Eat cooked meat">🍖 Eat meat <small>+45 hunger</small></button>
+    <div id="hint">WASD move · Click chop / mine / fight<br>E gather · F campfire · G wall</div>
+  </div>
+
+  <div id="inv">
+    <div class="slot" id="slotWood"><span class="ico">🪵</span><b id="nWood">0</b><i>Wood</i></div>
+    <div class="slot" id="slotStone"><span class="ico">🪨</span><b id="nStone">0</b><i>Stone</i></div>
+    <div class="slot" id="slotBerry"><span class="ico">🫐</span><b id="nBerry">0</b><i>Berries</i></div>
+    <div class="slot" id="slotMeat"><span class="ico">🍖</span><b id="nMeat">0</b><i>Meat</i></div>
+    <div class="slot" id="slotPelt"><span class="ico">🐺</span><b id="nPelt">0</b><i>Pelts</i></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <div id="title" class="overlay">
+    <h1>🔥 Emberfall Isle</h1>
+    <p class="sub">A tiny survival game — one island, one axe, one long night.</p>
+    <ul>
+      <li>🌲 Chop trees, ⛏️ mine rocks, 🫐 pick berries</li>
+      <li>🔥 Build a campfire before dark — wolves fear the light</li>
+      <li>🍖 Eat to keep your hunger up, or your health will drain</li>
+      <li>🐺 Survive as many days as you can</li>
+    </ul>
+    <button id="btnStart">Start surviving</button>
+    <p class="keys">WASD / arrows move &nbsp;·&nbsp; Mouse click: chop, mine, fight &nbsp;·&nbsp; E gather &nbsp;·&nbsp; F campfire &nbsp;·&nbsp; G wall</p>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h1 id="goTitle">You did not survive the night…</h1>
+    <p id="goStats"></p>
+    <button id="btnAgain">Try again</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
